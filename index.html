@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phantom Unit Records</title>
+<meta name="description" content="Phantom Unit Records — psytrance label. Artistas, lançamentos, discografia e showcases.">
+<style>
+  :root{
+    --black:#0a0a0a;
+    --black-soft:#111111;
+    --line:#242424;
+    --white:#f2f2f0;
+    --grey:#8a8a86;
+    --grey-dim:#5a5a56;
+    --accent:#c9c9c4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:clip;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:28px 5vw;
+    background:linear-gradient(to bottom, rgba(10,10,10,.9), transparent);
+    backdrop-filter:blur(2px);
+  }
+  .logo{
+    font-size:14px;letter-spacing:.25em;font-weight:600;text-transform:uppercase;
+  }
+  nav{display:flex;gap:36px;}
+  nav a{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);
+    transition:color .3s ease;
+  }
+  nav a:hover{color:var(--white);}
+  .nav-toggle{display:none;}
+
+  @media (max-width:760px){
+    nav{
+      position:fixed;inset:0;background:var(--black);
+      flex-direction:column;justify-content:center;align-items:center;gap:28px;
+      opacity:0;pointer-events:none;transition:opacity .35s ease;
+    }
+    nav.open{opacity:1;pointer-events:auto;}
+    nav a{font-size:15px;}
+    .nav-toggle{
+      display:block;background:none;border:none;color:var(--white);
+      font-size:20px;letter-spacing:.1em;cursor:pointer;z-index:200;
+    }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:0 6vw;position:relative;
+  }
+  .hero-mark{
+    font-size:12px;letter-spacing:.4em;color:var(--grey-dim);
+    text-transform:uppercase;margin-bottom:28px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,8vw,6.2rem);
+    font-weight:200;letter-spacing:.04em;line-height:1.02;
+    text-transform:uppercase;
+  }
+  .hero h1 b{font-weight:600;}
+  .hero p{
+    margin-top:26px;max-width:520px;color:var(--grey);
+    font-size:15px;line-height:1.7;letter-spacing:.01em;
+  }
+  .hero-links{
+    margin-top:46px;display:flex;gap:22px;flex-wrap:wrap;justify-content:center;
+  }
+  .hero-links a{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    padding:12px 22px;border:1px solid var(--line);border-radius:2px;
+    transition:border-color .3s ease, color .3s ease;
+  }
+  .hero-links a:hover{border-color:var(--accent);color:var(--accent);}
+  .scroll-cue{
+    position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+    font-size:10px;letter-spacing:.2em;color:var(--grey-dim);text-transform:uppercase;
+  }
+  .scroll-cue::after{
+    content:'';display:block;width:1px;height:38px;margin:10px auto 0;
+    background:linear-gradient(var(--grey-dim),transparent);
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:140px 6vw;border-top:1px solid var(--line);}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:60px;flex-wrap:wrap;gap:16px;
+  }
+  .section-num{font-size:11px;letter-spacing:.2em;color:var(--grey-dim);}
+  .section-title{
+    font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:200;
+    text-transform:uppercase;letter-spacing:.03em;
+  }
+  .section-title b{font-weight:600;}
+  .section-link{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);
+    border-bottom:1px solid var(--line);padding-bottom:4px;
+    transition:color .3s ease, border-color .3s ease;
+  }
+  .section-link:hover{color:var(--white);border-color:var(--accent);}
+
+  /* ---------- ARTISTS GRID ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;
+    background:var(--line);
+  }
+  .card{
+    background:var(--black);padding:46px 30px;position:relative;
+    min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;
+    transition:background .35s ease, transform .35s ease;
+    background-size:cover;background-position:center;
+    isolation:isolate;
+  }
+  .card::before{
+    content:'';position:absolute;inset:0;z-index:-1;
+    background:inherit;filter:grayscale(1) brightness(.4) contrast(1.1);
+  }
+  .card::after{
+    content:'';position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(to top, rgba(10,10,10,.95), rgba(10,10,10,.35));
+  }
+  .card:hover{transform:translateY(-2px);}
+  .card:hover::before{filter:grayscale(1) brightness(.55) contrast(1.1);}
+  .card .tag{
+    position:absolute;top:24px;left:30px;font-size:10px;letter-spacing:.16em;
+    color:var(--grey-dim);text-transform:uppercase;
+  }
+  .card h3{
+    font-size:1.3rem;font-weight:300;text-transform:uppercase;letter-spacing:.02em;
+  }
+  .card span{
+    display:block;margin-top:8px;font-size:11px;color:var(--grey);letter-spacing:.06em;
+  }
+  .card.placeholder{opacity:.45;}
+  .card.placeholder h3{font-style:italic;font-weight:200;}
+
+  /* ---------- RELEASES ROW ---------- */
+  .releases-row{
+    display:flex;gap:1px;overflow-x:auto;background:var(--line);
+    scrollbar-width:thin;
+  }
+  .release-card{
+    flex:0 0 260px;background:var(--black);padding:26px;min-height:320px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .release-cover{
+    width:100%;aspect-ratio:1/1;background:var(--black-soft) center/cover;border:1px solid var(--line);
+    display:flex;align-items:flex-end;justify-content:center;
+    font-size:10px;letter-spacing:.14em;color:var(--grey-dim);text-transform:uppercase;
+    filter:grayscale(1) contrast(1.05);
+  }
+  .release-card h4{margin-top:18px;font-size:1rem;font-weight:300;text-transform:uppercase;}
+  .release-card span{font-size:11px;color:var(--grey);margin-top:4px;display:block;}
+
+  /* ---------- DISCOGRAPHY / PLAYLISTS ---------- */
+  .playlists{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px;
+  }
+  .playlist-block h4{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);
+    margin-bottom:14px;
+  }
+  .embed-frame{
+    width:100%;height:352px;background:var(--black-soft) center/cover;border:1px solid var(--line);
+    border-radius:4px;display:flex;align-items:flex-end;justify-content:flex-start;
+    font-size:11px;color:var(--grey-dim);letter-spacing:.1em;text-align:left;
+    position:relative;overflow:hidden;filter:grayscale(1) contrast(1.05);
+  }
+  .embed-frame .embed-label{
+    position:relative;z-index:2;padding:16px 18px;background:linear-gradient(to top, rgba(10,10,10,.9), transparent);
+    width:100%;color:var(--grey);text-transform:uppercase;filter:none;
+  }
+  .embed-frame iframe{width:100%;height:100%;border:0;border-radius:4px;}
+
+  /* ---------- SHOWCASES ---------- */
+  .showcase-list{display:flex;flex-direction:column;}
+  .showcase-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:26px 0;border-bottom:1px solid var(--line);gap:20px;flex-wrap:wrap;
+    transition:padding-left .3s ease;
+  }
+  .showcase-item:hover{padding-left:14px;}
+  .showcase-item .sc-name{font-size:1.4rem;font-weight:200;text-transform:uppercase;}
+  .showcase-item .sc-meta{font-size:11px;color:var(--grey);letter-spacing:.1em;}
+  .showcase-item .sc-go{
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-dim);
+  }
+  .showcase-item:hover .sc-go{color:var(--white);}
+
+  /* ---------- ABOUT ---------- */
+  .about-text{max-width:640px;color:var(--grey);font-size:15px;line-height:1.9;}
+  .about-text b{color:var(--white);font-weight:500;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:60px 6vw 40px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+  }
+  footer .logo{font-size:12px;}
+  .foot-links{display:flex;gap:20px;}
+  .foot-links a{font-size:11px;color:var(--grey);letter-spacing:.1em;text-transform:uppercase;}
+  .foot-links a:hover{color:var(--white);}
+  .copy{font-size:10px;color:var(--grey-dim);letter-spacing:.08em;}
+
+  ::selection{background:var(--white);color:var(--black);}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">Phantom Unit</a>
+  <button class="nav-toggle" id="navToggle" aria-label="menu">MENU</button>
+  <nav id="nav">
+    <a href="#artistas">Artistas</a>
+    <a href="#lancamentos">Lançamentos</a>
+    <a href="#discografia">Discografia</a>
+    <a href="#showcases">Showcases</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-mark">Psytrance Label · Est. Santa Maria</div>
+  <h1>Phantom <b>Unit</b><br>Records</h1>
+  <p>Gravadora psytrance. Lançamentos, artistas e showcases — som que atravessa o silêncio.</p>
+  <div class="hero-links">
+    <a href="https://open.spotify.com/label/phantomunitrecords" data-placeholder target="_blank" rel="noopener">Spotify</a>
+    <a href="https://youtube.com/@phantomunitrecords" data-placeholder target="_blank" rel="noopener">YouTube</a>
+    <a href="https://soundcloud.com/phantomunitrecords" data-placeholder target="_blank" rel="noopener">SoundCloud</a>
+    <a href="https://instagram.com/phantomunitrecords" data-placeholder target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<section id="artistas">
+  <div class="section-head">
+    <div>
+      <div class="section-num">01 — Roster</div>
+      <div class="section-title">Nossos <b>Artistas</b></div>
+    </div>
+    <a href="/artistas/" class="section-link">Ver todos →</a>
+  </div>
+  <div class="grid">
+    <div class="card" style="background-image:url('https://picsum.photos/seed/uttari/600/600')">
+      <span class="tag">Prog Night Vol. 3</span>
+      <h3>Uttari</h3>
+      <span>Artista confirmado</span>
+    </div>
+    <div class="card" style="background-image:url('https://picsum.photos/seed/shamanix/600/600')">
+      <span class="tag">Prog Night Vol. 3</span>
+      <h3>Shamanix &amp; Zortek</h3>
+      <span>Artistas confirmados</span>
+    </div>
+    <div class="card" style="background-image:url('https://picsum.photos/seed/phantomartist1/600/600')">
+      <span class="tag">Roster</span>
+      <h3>Sonic Massala</h3>
+      <span>Artista da label</span>
+    </div>
+    <div class="card" style="background-image:url('https://picsum.photos/seed/phantomartist2/600/600')">
+      <span class="tag">Roster</span>
+      <h3>Basso</h3>
+      <span>Artista da label</span>
+    </div>
+  </div>
+</section>
+
+<section id="lancamentos">
+  <div class="section-head">
+    <div>
+      <div class="section-num">02 — Catálogo</div>
+      <div class="section-title">Últimos <b>Lançamentos</b></div>
+    </div>
+    <a href="/lancamentos/" class="section-link">Ver todos →</a>
+  </div>
+  <div class="releases-row">
+    <div class="release-card">
+      <div class="release-cover" style="background-image:url('https://picsum.photos/seed/prognight3/600/600')"></div>
+      <div>
+        <h4>V/A Prog Night Vol. 3</h4>
+        <span>Compilação · 2026</span>
+      </div>
+    </div>
+    <div class="release-card">
+      <div class="release-cover" style="background-image:url('https://picsum.photos/seed/release2026a/600/600')"></div>
+      <div>
+        <h4>Signal Lost</h4>
+        <span>EP · 2026</span>
+      </div>
+    </div>
+    <div class="release-card">
+      <div class="release-cover" style="background-image:url('https://picsum.photos/seed/release2026b/600/600')"></div>
+      <div>
+        <h4>Hollow Frequencies</h4>
+        <span>Single · 2026</span>
+      </div>
+    </div>
+    <div class="release-card">
+      <div class="release-cover" style="background-image:url('https://picsum.photos/seed/release2025a/600/600')"></div>
+      <div>
+        <h4>Static Bloom</h4>
+        <span>Álbum · 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="discografia">
+  <div class="section-head">
+    <div>
+      <div class="section-num">03 — Discografia</div>
+      <div class="section-title">Playlists por <b>Ano</b></div>
+    </div>
+  </div>
+  <div class="playlists">
+    <div class="playlist-block">
+      <h4>2026</h4>
+      <div class="embed-frame" style="background-image:url('https://picsum.photos/seed/playlist2026/500/352')" data-placeholder>
+        <span class="embed-label">Playlist Spotify 2026 — embed a trocar pelo link real</span>
+      </div>
+    </div>
+    <div class="playlist-block">
+      <h4>2025</h4>
+      <div class="embed-frame" style="background-image:url('https://picsum.photos/seed/playlist2025/500/352')" data-placeholder>
+        <span class="embed-label">Playlist Spotify 2025 — embed a trocar pelo link real</span>
+      </div>
+    </div>
+    <div class="playlist-block">
+      <h4>Legado</h4>
+      <div class="embed-frame" style="background-image:url('https://picsum.photos/seed/playlistlegado/500/352')" data-placeholder>
+        <span class="embed-label">Playlist Legado — embed a trocar pelo link real</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcases">
+  <div class="section-head">
+    <div>
+      <div class="section-num">04 — Eventos</div>
+      <div class="section-title"><b>Showcases</b></div>
+    </div>
+  </div>
+  <div class="showcase-list">
+    <a class="showcase-item" href="/showcases/prog-night-vol-3/" target="_blank" rel="noopener">
+      <span class="sc-name">Prog Night Vol. 3</span>
+      <span class="sc-meta">Halloween 2026 · Compilação + Live</span>
+      <span class="sc-go">Ver landing →</span>
+    </a>
+    <a class="showcase-item" href="#">
+      <span class="sc-name">Showcases anteriores</span>
+      <span class="sc-meta">14 eventos · Santa Maria / Florianópolis</span>
+      <span class="sc-go">Em breve →</span>
+    </a>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="section-head">
+    <div>
+      <div class="section-num">05 — A Label</div>
+      <div class="section-title">Quem <b>Assina</b></div>
+    </div>
+  </div>
+  <p class="about-text">
+    <b>Phantom Unit Records</b> nasceu em Santa Maria e se consolidou em Florianópolis
+    como referência psytrance na cena underground brasileira. Antes da pandemia, foram
+    14 eventos realizados; hoje a label segue viva através de lançamentos digitais e
+    showcases, distribuindo música sob o selo próprio e três sub-labels —
+    <b>Edibi</b>, <b>Espiral</b> e <b>Thewav</b>.
+  </p>
+</section>
+
+<footer>
+  <div class="logo">Phantom Unit</div>
+  <div class="foot-links">
+    <a href="https://open.spotify.com/label/phantomunitrecords" data-placeholder target="_blank" rel="noopener">Spotify</a>
+    <a href="https://instagram.com/phantomunitrecords" data-placeholder target="_blank" rel="noopener">Instagram</a>
+    <a href="https://youtube.com/@phantomunitrecords" data-placeholder target="_blank" rel="noopener">YouTube</a>
+    <a href="mailto:contato@phantomunitrecords.com" data-placeholder>Contato</a>
+  </div>
+  <div class="copy">© 2026 Phantom Unit Records</div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('nav');
+  toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+</script>
+
+</body>
+</html>
